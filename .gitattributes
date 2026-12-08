@@ -1,0 +1,7 @@
+* text=auto
+*.webp binary -delta
+*.m4a binary -delta
+*.jpg binary -delta
+*.png binary
+*.ico binary
+*.ttf binary

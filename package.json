@@ -1,0 +1,13 @@
+{
+  "name": "gfstory-archive",
+  "productName": "GFStory 前线回响",
+  "version": "1.1.0",
+  "description": "少女前线离线剧情档案",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "python tools/run_desktop.py",
+    "test": "node --test tests/engine.test.mjs",
+    "build": "python tools/build_windows.py"
+  }
+}

@@ -1,0 +1,7 @@
+.build/
+release/
+node_modules/
+game/data/stories/4b59d2cee80b03ffa380.json
+__pycache__/
+.ruff_cache/
+*.pyc
