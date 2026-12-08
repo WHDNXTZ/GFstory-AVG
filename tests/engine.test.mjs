@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { accessFor, choose, discover, routeFor, restoreProfile, spriteFor, titleArt } from '../game/engine.mjs';
 
 const script = [
@@ -110,6 +111,28 @@ test('costume preferences and dossier return positions survive disk storage and 
   assert.equal(spriteFor(sprite(2),p.wardrobe,byId,p.finished),'default');
   assert.equal(spriteFor(sprite(1),p.wardrobe,byId,['s2']),'default');
 });
+test('M16A1 uses her original AR Team portrait in the dossier, prologue and wardrobe letters', () => {
+  const read = name => JSON.parse(readFileSync(new URL('../game/data/' + name, import.meta.url)));
+  const doll = read('dolls.json').find(d => d.id === 54);
+  const original = createHash('sha256').update('/images/m16/pic_M16A1.png').digest('hex').slice(0,20) + '.webp';
+  const {chapters} = read('catalog.json');
+  assert.equal(doll.image, original);
+  const opening = read('stories/' + chapters[0].id + '.json')[chapters[0].scenes[0].id];
+  assert.ok(opening.some(e => e.sprites?.some(s => s[4] === doll.id && s[0] === original)));
+  const wardrobe = chapters.find(c => c.group === 'skin' && c.owner === doll.id);
+  const scripts = read('stories/' + wardrobe.id + '.json');
+  for (const skin of doll.skins.filter(s => s.kind === '装扮寄语')) {
+    assert.ok(scripts[skin.scene].every(e => e.sprites?.some(s => s[4] === doll.id && s[0] === original)));
+  }
+  const outfit = doll.skins.find(s => s.id === 4506);
+  assert.notEqual(outfit.image, original);
+  const preference = {54:{skin:4506, custom:true}};
+  const sprite = [original,false,false,false,54];
+  const people = new Map([[54,doll]]);
+  assert.equal(spriteFor(sprite,preference,people,[]),original);
+  assert.equal(spriteFor(sprite,preference,people,[outfit.scene]),outfit.image);
+});
+
 test('every packaged section plays, every collectible can appear, and each dossier has an independent encounter', () => {
   const catalog = JSON.parse(readFileSync(new URL('../game/data/catalog.json', import.meta.url)));
   const people = JSON.parse(readFileSync(new URL('../game/data/dolls.json', import.meta.url)));

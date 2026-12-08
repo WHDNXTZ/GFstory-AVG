@@ -303,6 +303,33 @@ def main():
             == original
         )
         app.action("advance")
+        m16_default = "a9eeac9ffd8c6a445783.webp"
+        app.wait(
+            f"!!document.querySelector('.cast-member img[src=\"media/{m16_default}\"]')"
+        )
+        m16_line = app.js("document.querySelector('#line').textContent")
+        menu()
+        app.action("nav", "dolls", parent="dialog ")
+        assert app.js(
+            f'!!document.querySelector(\'[data-act=doll][data-value="54"] img[src="thumbs/{m16_default}"]\')'
+        )
+        app.action("doll", 54)
+        app.wait(
+            f"document.querySelector('.dossier-visual img[src=\"media/{m16_default}\"]')?.naturalWidth > 100"
+        )
+        app.shot("m16-default")
+        app.action("dossier-tab", "装扮")
+        app.action("preview-skin", 4506)
+        assert (
+            app.js("document.querySelector('.skin-detail h3').textContent")
+            == "道路的指引者"
+        )
+        assert not app.js("!!document.querySelector('[data-act=equip-skin]')")
+        app.action("dialog-close", parent="dialog ")
+        app.action("back-reader")
+        app.wait(
+            "document.querySelector('#line')?.textContent === " + json.dumps(m16_line)
+        )
         menu()
         app.action("nav", "saves", parent="dialog ")
         app.action("load-slot", 0)

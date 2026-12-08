@@ -79,6 +79,14 @@ def media_name(url):
     return digest(url) + (".m4a" if url.startswith("/audio/") else ".webp")
 
 
+def base_portrait_keys(gun):
+    # gfStory's M16A1/0 is costume 4506. The original AR Team art lives in M16/0.
+    if gun["id"] == 54:
+        return ("m16",)
+    fallback = {56: "sopii", 106: "fal"}.get(gun["id"], "")
+    return (gun["code"].casefold(), gun["en_name"].casefold(), fallback)
+
+
 def chapter_files():
     return list(
         dict.fromkeys(
@@ -188,8 +196,13 @@ def main():
         guns = read("guns.json")
         for g in sorted(guns, key=lambda gun: int(gun["id"]) != 55):
             if 0 < int(g["id"]) < 1000:
-                portrait = (
-                    characters.get(g["code"].casefold(), {}).get("0", {}).get("path")
+                portrait = next(
+                    (
+                        slot["path"]
+                        for key in base_portrait_keys(g)
+                        if (slot := characters.get(key, {}).get("0", {})).get("path")
+                    ),
+                    "",
                 )
                 if portrait:
                     queue("/images/" + portrait)

@@ -42,7 +42,7 @@ def raw_dialog(path, chars, people, portraits, bgs, audio):
         sprites = []
         for code, variant in re.findall(r"([\w-]+)\((\d+)\)", cast):
             variants = chars.get(code.casefold(), {})
-            sprite = (variants.get(variant) or variants.get("0") or {}).get("path")
+            sprite = variants.get(variant, {}).get("path")
             actor = people.actor(code)
             asset = (resolve("/images/" + sprite) if sprite else "") or portraits.get(
                 code.casefold(), ""
@@ -102,7 +102,9 @@ def compile_campaign():
     dolls = people.build(portraits)
     for n, g in people.guns.items():
         if dolls[n]["image"]:
-            portraits.setdefault(g["code"].casefold(), dolls[n]["image"])
+            # Unresolved cues use the doll's default. Explicit script variants
+            # still resolve through the character bank, including story costumes.
+            portraits[g["code"].casefold()] = dolls[n]["image"]
     bgs = {**read("backgrounds.json"), **read("cn-extra-backgrounds.json")}
     background_numbers = {"/images/" + url: int(num) for num, url in bgs.items()}
     audio = {k.casefold(): v for k, v in read("audio.json").items()}

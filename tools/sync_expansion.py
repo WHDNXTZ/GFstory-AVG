@@ -7,7 +7,16 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from PIL import Image
-from fetch_content import CACHE, INDEX, MEDIA, ROOT, digest, fetch, read
+from fetch_content import (
+    CACHE,
+    INDEX,
+    MEDIA,
+    ROOT,
+    base_portrait_keys,
+    digest,
+    fetch,
+    read,
+)
 from compile_content import resolve, write_json
 
 DB = CACHE / "gf-data"
@@ -71,15 +80,7 @@ def prepare_inputs():
 
 
 def base_portrait(gun, portraits):
-    alias = {54: "m16", 56: "sopii", 106: "fal"}.get(gun["id"], "")
-    return next(
-        (
-            portraits[k]
-            for k in (gun["code"].casefold(), gun["en_name"].casefold(), alias)
-            if portraits.get(k)
-        ),
-        "",
-    )
+    return next((portraits[k] for k in base_portrait_keys(gun) if portraits.get(k)), "")
 
 
 def table(name):

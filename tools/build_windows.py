@@ -76,7 +76,7 @@ def payload():
     appdir = PureWindowsPath("resources/app")
     catalogs = json.loads((ROOT / "game/data/catalog.json").read_bytes())
     stories = {c["id"] + ".json" for c in catalogs["chapters"]}
-    for sub in ("game", "desktop"):
+    for sub in ("game", "desktop", "docs"):
         for p in (ROOT / sub).rglob("*"):
             if p.is_file() and p.suffix != ".part":
                 if p.parent == ROOT / "game/data/stories" and p.name not in stories:
