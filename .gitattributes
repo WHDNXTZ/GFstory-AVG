@@ -5,3 +5,5 @@
 *.png binary
 *.ico binary
 *.ttf binary
+# Preserve the upstream license texts byte for byte.
+docs/licenses/*.txt -text -whitespace

@@ -3,6 +3,7 @@
   "productName": "GFStory 前线回响",
   "version": "1.1.0",
   "description": "少女前线离线剧情档案",
+  "license": "MIT",
   "private": true,
   "main": "desktop/main.cjs",
   "scripts": {

@@ -629,7 +629,7 @@ function settings() {
       '></label>' +
       '<div class="shortcuts"><span><kbd>空格</kbd> 推进对白</span><span><kbd>H</kbd> 隐藏对白</span><span><kbd>Esc</kbd> 菜单 / 返回</span></div></div>' +
       '<div class="dialog-foot">' +
-      button('about', '制作与来源', 'info') +
+      button('about', '制作与许可', 'info') +
       button('dialog-close', '完成', 'check', 'primary') +
       '</div>',
     'settings'
@@ -638,11 +638,14 @@ function settings() {
 function about() {
   showDialog(
     dialogHead('前线回响', 'GFSTORY / 1.1.0') +
-      '<div class="about-copy"><p>《少女前线》非官方离线 AVG · 1.1.0</p><dl><dt>原作与游戏素材</dt><dd>少女前线 / MICA Team・散爆网络</dd>' +
-      '<dt>剧情归档、素材与脚本格式</dt><dd>gudzpoz/gfStory<br><small>github.com/gudzpoz/gfStory</small></dd>' +
-      '<dt>人形资料</dt><dd>国服游戏数据库 · 少前 Wiki（OGAS）· IOP Wiki<br><small>iopwiki.com/wiki/AR_Team · Squad_404 · Task_Force_DEFY</small></dd>' +
-      '<dt>补充立绘</dt><dd>Griffin Archive · 国服客户端资源 · 少前 Wiki</dd>' +
-      '<dt>本地存档</dt><dd>%APPDATA%\\GFStoryArchive\\profile.json</dd></dl></div>',
+      '<div class="about-copy"><p>《少女前线》非官方离线 AVG · 1.1.0</p><dl>' +
+      '<dt>原创程序 · MIT</dt><dd>WHDNXTZ 与 GFstory-AVG 贡献者</dd>' +
+      '<dt>原作与游戏素材</dt><dd>散爆网络／MICA Team 及相应权利人。联动内容归各自权利人。</dd>' +
+      '<dt>剧情归档与演出资料</dt><dd>gudzpoz 与 gfStory 贡献者。解包子包 gfUnpack 标注 MIT。</dd>' +
+      '<dt>人形资料与补充立绘</dt><dd>gf-data-tools、Griffin Archive、少前 Wiki（OGAS）及 IOP Wiki。' +
+      '<br><small>社区改编文字依来源采用 CC BY-NC-SA 4.0（OGAS）或 CC BY-SA 3.0（IOP）。</small></dd>' +
+      '<dt>本地存档</dt><dd>%APPDATA%\\GFStoryArchive\\profile.json</dd></dl></div>' +
+      '<div class="dialog-foot">' + button('notices', '打开许可文件夹', 'archive') + '</div>',
     'about',
     settings
   );
@@ -1012,6 +1015,7 @@ const actions = {
   min: () => desktop.windowAction('min'),
   max: () => desktop.windowAction('max'),
   full: () => desktop.windowAction('full'),
+  notices: () => desktop.windowAction('notices'),
   close: async () => {
     await pendingWrite.catch(() => {});
     await desktop.windowAction('close');

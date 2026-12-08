@@ -82,8 +82,8 @@ def payload():
                 if p.parent == ROOT / "game/data/stories" and p.name not in stories:
                     continue
                 files[appdir / p.relative_to(ROOT)] = p
-    files[appdir / "package.json"] = ROOT / "package.json"
-    files[appdir / "README.md"] = ROOT / "README.md"
+    for name in ("package.json", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"):
+        files[appdir / name] = ROOT / name
     return files
 
 

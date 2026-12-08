@@ -1,6 +1,6 @@
 # 前线回响 · GFStory
 
-《少女前线》一代的非官方中文离线 AVG。Windows 安装包包含游戏、配乐、音效、剧情、立绘与装扮，安装和游玩均可断网完成。
+《少女前线》一代的非官方中文离线 AVG。Windows 安装包包含游戏、配乐、音效、剧情、立绘与装扮，安装和游玩均可断网完成。[代码和素材的许可范围](#许可与署名)
 
 ## 安装和升级
 
@@ -25,7 +25,15 @@
 
 档案包含 458 名人形及联动角色、876 套普通装扮和 82 套心智升级立绘。普通装扮中有 160 套有独立装扮剧情，另外 716 套使用原有装扮寄语。心智升级立绘在读完相应人形的升级回忆后解锁。人形简介注明资料来源，部分采用游戏设定和角色本人的基地对白。[少前 Wiki](https://gf-ogas.wiki/) · [IOP Wiki](https://iopwiki.com/wiki/Girls%27_Frontline_Wiki) · [Griffin Archive 素材快照](https://github.com/steve1316/gfl-archive-assets/tree/c4aba36b7d2d8d6da08dfb11f5d805d57658deb1)
 
-原作、角色、美术与音频归散爆网络、MICA Team 及相关权利人所有。根据 IOP Wiki 编写的人物简介沿用其 CC BY-SA 3.0 许可。少量失效的上游背景或音频引用采用暗场或静音处理。原作中的互动关卡沿用 gfStory 的剧情阅读脚本。[IOP Wiki 内容许可](https://creativecommons.org/licenses/by-sa/3.0/) · [AR 小队](https://iopwiki.com/wiki/AR_Team) · [404 小队](https://iopwiki.com/wiki/Squad_404) · [忤逆小队](https://iopwiki.com/wiki/Task_Force_DEFY)
+少量失效的上游背景或音频引用采用暗场或静音处理。原作中的互动关卡沿用 gfStory 的剧情阅读脚本。
+
+## 许可与署名
+
+本项目的原创程序以 **MIT** 许可发布。散爆网络／MICA Team 及相应权利人保有《少女前线》剧情、美术、音乐、商标等原作资产的权利，联动内容归各自权利人。[MIT 许可全文](LICENSE) · [游戏资产与第三方署名](THIRD_PARTY_NOTICES.md)
+
+感谢 **gudzpoz 与 gfStory 贡献者**整理剧情和演出资料。所用版本中，明确标注 MIT 的是其解包子包 gfUnpack。人形简介中改写自 OGAS 和 IOP Wiki 的社区文字，分别依 CC BY-NC-SA 4.0 和 CC BY-SA 3.0 共享。[上游 gfStory](https://github.com/gudzpoz/gfStory/tree/e7bcb4d5ac8df0551233ca21d2ecd8c876ea2852) · [gfUnpack 许可声明](https://github.com/gudzpoz/gfStory/blob/e7bcb4d5ac8df0551233ca21d2ecd8c876ea2852/unpack/pyproject.toml#L24) · [人形简介逐条来源](docs/dossier-sources.md)
+
+已安装 v1.1.0 的玩家可单独下载离线许可补充包。用当前源码构建的 Windows 版也可从「设置 → 制作与许可 → 打开许可文件夹」查阅这些文件。[下载 v1.1.0 许可补充包](https://github.com/WHDNXTZ/GFstory-AVG/releases/download/v1.1.0/GFStory-1.1.0-Licenses.zip)
 
 ## 存档
 

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, Menu, net, protocol, session } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, net, protocol, session, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -157,6 +157,7 @@ if (!app.requestSingleInstanceLock()) {
     });
     ipcMain.handle('window:action', (event, action) => {
       trusted(event);
+      if (action === 'notices') shell.showItemInFolder(path.join(__dirname, '..', 'THIRD_PARTY_NOTICES.md'));
       if (action === 'full') window.setFullScreen(!window.isFullScreen());
       if (action === 'min') window.minimize();
       if (action === 'max') window.isMaximized() ? window.unmaximize() : window.maximize();

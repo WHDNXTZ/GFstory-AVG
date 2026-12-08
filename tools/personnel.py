@@ -5,6 +5,7 @@ import re
 import unicodedata
 from collections import defaultdict
 from functools import lru_cache
+from urllib.parse import quote
 
 from compile_content import NOTES, TEAMS, TYPES, plain, thumb
 from sync_expansion import DB, INDEX, base_portrait, labels, localized, read, table
@@ -163,14 +164,16 @@ class Personnel:
 
 
 def short_bio(n, name, section, voices, team, gun):
+    file = INDEX / f"wiki-dolls/{n}.json"
     if n in BRIEFS:
-        return BRIEFS[n], "国服角色语音 / IOP Wiki" if n in (
-            424,
-            425,
-        ) else "国服角色资料 / 少前 Wiki"
+        iop_page = {424: "M887", 425: "Type_53"}.get(n)
+        if iop_page:
+            return BRIEFS[n], "国服角色语音 / IOP Wiki · " + iop_page
+        if file.is_file():
+            return BRIEFS[n], "国服角色资料 / 少前 Wiki · " + json.loads(file.read_bytes())["title"]
+        return BRIEFS[n], "国服角色资料"
     if n in NOTES:
         return NOTES[n][0], "IOP Wiki · " + NOTES[n][1]
-    file = INDEX / f"wiki-dolls/{n}.json"
     if file.exists():
         page = json.loads(file.read_bytes())
         m = re.search(
@@ -230,3 +233,27 @@ def short_bio(n, name, section, voices, team, gun):
         if line
         else f"国服首次登记于{gun['launch_time'][:10]}。"
     ), "国服人形名录与基地语音"
+
+
+def write_dossier_sources(path, dolls):
+    sites = {"IOP Wiki": "https://iopwiki.com/wiki/", "少前 Wiki": "https://gf-ogas.wiki/index.php/"}
+    lines = [
+        "# 人形简介来源表",
+        "",
+        "下表按档案编号列出引用 Wiki 的简介。署名归所列页面的贡献者，编辑历史可在原页查看。"
+        "游戏中的「资料来源」同时列有国服资料时，游戏对白和官方设定的权利归原权利人。"
+        "仅采用国服人形名录和基地语音的条目省略。",
+        "",
+        "社区文字的节选、中文改写和各自的共享条件见[许可与第三方署名](../THIRD_PARTY_NOTICES.md)。",
+        "",
+        "| 编号 | 人形 | 资料来源 | 原始页面 |",
+        "| --- | --- | --- | --- |",
+    ]
+    for doll in sorted(dolls, key=lambda d: d["id"]):
+        source, _, page = doll["bioSource"].partition(" · ")
+        site = sites.get(source.split(" / ")[-1])
+        if not site or not page:
+            continue
+        link = site + quote(page.replace(" ", "_"), safe="/:")
+        lines.append(f"| {doll['id']} | {doll['name']} | {source} | [{page}]({link}) |")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

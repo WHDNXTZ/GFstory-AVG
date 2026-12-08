@@ -16,9 +16,9 @@ from compile_content import (
     thumb,
     write_json,
 )
-from fetch_content import digest, read, script_path
+from fetch_content import ROOT, digest, read, script_path
 from gallery import ILLUSTRATIONS, INTERFACE_FRAMES
-from personnel import Personnel, normalize
+from personnel import Personnel, normalize, write_dossier_sources
 from sync_expansion import DB, localized, table
 
 CN_REVISIONS = {
@@ -425,6 +425,7 @@ def compile_campaign():
         },
     )
     write_json(DATA / "dolls.json", list(dolls.values()))
+    write_dossier_sources(ROOT / "docs/dossier-sources.md", dolls.values())
     raw = {
         p.relative_to(DB / "asset/avgtxt").as_posix().casefold()
         for p in (DB / "asset/avgtxt").rglob("*.txt")
